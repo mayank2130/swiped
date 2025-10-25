@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View, Text, StyleSheet, Animated } from 'react-native';
+import { Text, StyleSheet, Animated } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
 interface SplashScreenProps {
@@ -47,7 +47,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onFinish }) => {
         ]}
       >
         <Text style={styles.emoji}>👕</Text>
-        <Text style={styles.title}>TasteSwipe</Text>
+        <Text style={styles.title}>Swiped</Text>
         <Text style={styles.subtitle}>Discover your style</Text>
       </Animated.View>
     </LinearGradient>

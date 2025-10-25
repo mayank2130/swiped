@@ -8,14 +8,14 @@ import {
   TouchableOpacity,
   Animated,
 } from 'react-native';
-import { Product } from '../types';
+import { ClothingProduct } from '../types';
 
 const { width, height } = Dimensions.get('window');
 
 interface CompareOverlayProps {
-  leftProduct: Product;
-  rightProduct: Product;
-  onChoose: (winner: Product) => void;
+  leftProduct: ClothingProduct;
+  rightProduct: ClothingProduct;
+  onChoose: (winner: ClothingProduct, loser: ClothingProduct) => void;
   onDismiss: () => void;
 }
 
@@ -41,12 +41,12 @@ const CompareOverlay: React.FC<CompareOverlayProps> = ({
     return () => clearTimeout(timer);
   }, []);
 
-  const handleChoice = (product: Product) => {
+  const handleChoice = (product: ClothingProduct, loserProduct: ClothingProduct) => {
     Animated.timing(opacity, {
       toValue: 0,
       duration: 150,
       useNativeDriver: true,
-    }).start(() => onChoose(product));
+    }).start(() => onChoose(product, loserProduct));
   };
 
   return (
@@ -61,10 +61,10 @@ const CompareOverlay: React.FC<CompareOverlayProps> = ({
       <View style={styles.cardsContainer}>
         <TouchableOpacity
           style={styles.card}
-          onPress={() => handleChoice(leftProduct)}
+          onPress={() => handleChoice(leftProduct, rightProduct)}
           activeOpacity={0.9}
         >
-          <Image source={{ uri: leftProduct.image }} style={styles.cardImage} />
+          <Image source={{ uri: leftProduct.image_urls[0] }} style={styles.cardImage} />
           <View style={styles.cardInfo}>
             <Text style={styles.cardName} numberOfLines={1}>
               {leftProduct.name}
@@ -79,10 +79,10 @@ const CompareOverlay: React.FC<CompareOverlayProps> = ({
 
         <TouchableOpacity
           style={styles.card}
-          onPress={() => handleChoice(rightProduct)}
+          onPress={() => handleChoice(rightProduct, leftProduct)}
           activeOpacity={0.9}
         >
-          <Image source={{ uri: rightProduct.image }} style={styles.cardImage} />
+          <Image source={{ uri: rightProduct.image_urls[0] }} style={styles.cardImage} />
           <View style={styles.cardInfo}>
             <Text style={styles.cardName} numberOfLines={1}>
               {rightProduct.name}

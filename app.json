@@ -1,29 +1,69 @@
 {
   "expo": {
-    "name": "taste-swipe",
-    "slug": "taste-swipe",
+    "scheme": "swiped",
+    "name": "Swiped",
+    "slug": "swiped",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/image.png",
     "userInterfaceStyle": "dark",
     "splash": {
-      "image": "./assets/splash.png",
+      "image": "./assets/image.png",
       "resizeMode": "contain",
       "backgroundColor": "#000000"
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.yourcompany.tasteswipe"
+      "bundleIdentifier": "com.yourcompany.swiped",
+      "infoPlist": {
+        "UIViewControllerBasedStatusBarAppearance": true,
+        "UIStatusBarStyle": "UIStatusBarStyleLightContent",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "associatedDomains": [
+        "applinks:ozykrddvefvydmfazyig.supabase.co",
+        "applinks:ozykrddvefvydmfazyig.supabase.co"
+      ]
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/image.png",
         "backgroundColor": "#000000"
       },
-      "package": "com.yourcompany.tasteswipe"
+      "navigationBar": {
+        "backgroundColor": "#000000",
+        "barStyle": "light-content"
+      },
+      "softwareKeyboardLayoutMode": "pan",
+      "package": "com.yourcompany.swiped",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "ozykrddvefvydmfazyig.supabase.co",
+              "pathPrefix": "/auth/v1/verify"
+            },
+            {
+              "scheme": "swiped"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/image.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "af2db6ff-cd8f-433a-a232-8b184a89b2f1"
+      }
     }
   }
 }
