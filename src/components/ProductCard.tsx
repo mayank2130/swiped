@@ -10,6 +10,7 @@ import {
   TouchableOpacity,
   ScrollView,
   Modal,
+  ActivityIndicator,
 } from "react-native";
 import { ClothingProduct } from "../types";
 import * as Haptics from "expo-haptics";
@@ -56,24 +57,24 @@ const ProductCard: React.FC<ProductCardProps> = ({
       onStartShouldSetPanResponder: () => false,
       onMoveShouldSetPanResponder: (_, gesture) => {
         if (hasSwipedRef.current) return false;
-  
+
         const isHorizontalSwipe =
           Math.abs(gesture.dx) > Math.abs(gesture.dy) * 2 &&
           Math.abs(gesture.dx) > 15;
-        
+
         return isHorizontalSwipe;
       },
       onPanResponderGrant: () => {
         if (hasSwipedRef.current) return;
         translateX.flattenOffset();
-  
+
         longPressTimer.current = setTimeout(() => {
           Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
         }, 500);
       },
       onPanResponderMove: (_, gesture) => {
         if (hasSwipedRef.current) return;
-  
+
         if (
           longPressTimer.current &&
           (Math.abs(gesture.dx) > 10 || Math.abs(gesture.dy) > 10)
@@ -81,20 +82,20 @@ const ProductCard: React.FC<ProductCardProps> = ({
           clearTimeout(longPressTimer.current);
           longPressTimer.current = null;
         }
-  
+
         // Only move horizontally
         translateX.setValue(gesture.dx);
       },
       onPanResponderRelease: (_, gesture) => {
         if (hasSwipedRef.current) return;
-  
+
         if (longPressTimer.current) {
           clearTimeout(longPressTimer.current);
           longPressTimer.current = null;
         }
-  
+
         const SWIPE_THRESHOLD = width * 0.25;
-  
+
         if (gesture.dx > SWIPE_THRESHOLD) {
           hasSwipedRef.current = true;
           Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
@@ -114,7 +115,6 @@ const ProductCard: React.FC<ProductCardProps> = ({
       onPanResponderTerminationRequest: () => false,
     })
   ).current;
-  
 
   const animateSwipeOut = (direction: "left" | "right") => {
     const toValue = direction === "right" ? width + 100 : -(width + 100);
@@ -171,7 +171,16 @@ const ProductCard: React.FC<ProductCardProps> = ({
   };
 
   if (!product || !product.image_urls || product.image_urls.length === 0) {
-    return null;
+    return (
+      <View style={styles.container}>
+        <View style={[styles.card, styles.loadingCard]}>
+          <View style={styles.loadingContent}>
+            <ActivityIndicator size="large" color="#4A90E2" />
+            <Text style={styles.loadingText}>Loading product...</Text>
+          </View>
+        </View>
+      </View>
+    );
   }
 
   return (
@@ -295,6 +304,18 @@ const ProductCard: React.FC<ProductCardProps> = ({
 };
 
 const styles = StyleSheet.create({
+  loadingCard: {
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  loadingContent: {
+    alignItems: "center",
+    gap: 16,
+  },
+  loadingText: {
+    color: "#fff",
+    fontSize: 16,
+  },
   container: {
     flex: 1,
     justifyContent: "center",

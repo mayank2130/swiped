@@ -29,7 +29,10 @@ interface CountryData {
   states: string[];
 }
 
-const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete, onNavigateToSignIn }) => {
+const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
+  onComplete,
+  onNavigateToSignIn,
+}) => {
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -194,12 +197,9 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete, onNavig
       await userStorage.saveUserProfile(userProfile);
 
       SupabaseService.setUserId(signInData.session.user.id);
-
-      setIsVerifying(false);
-
-      Alert.alert("Success!", "Your account is ready!", [
-        { text: "Continue", onPress: onComplete },
-      ]);
+  
+      // Directly navigate to main feed without alert
+      onComplete();
     } catch (error: any) {
       console.error("Verification error:", error);
       setIsVerifying(false);
@@ -215,7 +215,6 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ onComplete, onNavig
     }
   };
 
-  // In your render, show loading indicator
   if (isVerifying) {
     return (
       <View style={styles.container}>
@@ -697,6 +696,6 @@ const styles = StyleSheet.create({
   footerText: {
     color: "#666",
     fontSize: 14,
-  }
+  },
 });
 export default OnboardingScreen;

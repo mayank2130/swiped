@@ -1,6 +1,5 @@
 import React from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { Text } from "react-native";
 import SwipeFeed from "../screens/SwipeFeed";
 import { WishlistScreen } from "../screens/Wishlist";
 import { FontAwesome6 } from "@expo/vector-icons";
@@ -17,7 +16,6 @@ const MainTabs: React.FC = () => {
   return (
     <Tab.Navigator
       initialRouteName="Feed"
-      children={<SwipeFeed />}
       screenOptions={{
         headerShown: false,
         tabBarStyle: {

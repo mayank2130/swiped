@@ -11,6 +11,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { supabase } from "../utils/supabase";
 import SupabaseService from "../utils/SupabaseAnalytics";
+import UserStorage from "../utils/userStorage";
 
 interface SignInScreenProps {
   onSignInSuccess: () => void;
@@ -53,33 +54,50 @@ export default function SignInScreen({
         setLoading(false);
         return;
       }
-
+  
       if (data.session) {
-        // Check if user profile exists
-        const { data: profile } = await supabase
+        // Fetch user profile from database
+        const { data: profile, error: profileError } = await supabase
           .from("users")
-          .select("id")
+          .select("*")
           .eq("id", data.session.user.id)
           .single();
-
-        if (profile) {
-          SupabaseService.setUserId(data.session.user.id);
-          onSignInSuccess();
-        } else {
+  
+        if (profileError || !profile) {
           Alert.alert(
             "Error",
             "Profile not found. Please contact support or sign up again."
           );
           await supabase.auth.signOut();
           setLoading(false);
+          return;
         }
+  
+        // Save user profile to local storage
+        await UserStorage.saveUserProfile({
+          userId: profile.id,
+          name: profile.name,
+          password: profile.password,
+          email: profile.email,
+          age: profile.age,
+          country: profile.country,
+          state: profile.state,
+          completedAt: profile.completed_at || Date.now(),
+        });
+  
+        // Set user ID for analytics
+        SupabaseService.setUserId(data.session.user.id);
+  
+        console.log("✅ User signed in:", profile.name);
+        
+        onSignInSuccess();
       }
     } catch (err) {
       console.error("Sign in error:", err);
       Alert.alert("Error", "An unexpected error occurred");
       setLoading(false);
     }
-  };
+  };  
 
   const handleForgotPassword = async () => {
     if (!email.trim()) {

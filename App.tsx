@@ -160,7 +160,7 @@ function AppContent() {
       case "onboarding":
         return (
           <OnboardingScreen
-            onComplete={() => {}}
+            onComplete={() => setAppState("main")}
             onNavigateToSignIn={() => setAppState("signin")}
           />
         );
@@ -173,10 +173,10 @@ function AppContent() {
         );
       case "main":
         return (
-          <NavigationContainer children={<MainTabs />}>
+          <NavigationContainer>
             <MainTabs />
           </NavigationContainer>
-          );
+        );
     }
   };
 

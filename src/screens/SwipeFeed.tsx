@@ -396,7 +396,7 @@ const SwipeFeed: React.FC = () => {
           style={styles.exportButtonEnd}
           onPress={exportAnalytics}
         >
-          <Text style={styles.exportText}>📊 Export Data</Text>
+          <Text style={styles.exportText}>Export Data</Text>
         </TouchableOpacity> */}
       </View>
     );
@@ -485,7 +485,7 @@ const SwipeFeed: React.FC = () => {
       )}
 {/* 
       <TouchableOpacity style={styles.exportButton} onPress={exportAnalytics}>
-        <Text style={styles.exportText}>📊</Text>
+        <Text style={styles.exportText}></Text>
       </TouchableOpacity> */}
     </View>
   );
